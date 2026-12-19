@@ -1,0 +1,119 @@
+
+========================================================================
+1. DATA OVERVIEW & QUALITY CHECKS
+========================================================================
+Source file : CampusEats_Data_Lead_Workbook.xlsx
+Users       : 12 (10 students, 2 cafe staff)
+Menu items  : 12 across 3 cafes, 4 categories
+Orders      : 24 placed 20 Nov 2026 09:10 to 20 Nov 2026 23:44
+
+Duplicate OrderIDs                         : 0
+Orders with unmatched user or item ID      : 0
+TotalAmount != Quantity x UnitPrice        : 0
+Orders for items marked Unavailable        : 0
+Pickup slot not after order time           : 0
+Orders placed by CafeStaff accounts        : 0
+
+========================================================================
+2. HEADLINE SALES & PAYMENT METRICS
+========================================================================
+Total orders placed          : 24
+Units ordered (excl. cancel) : 30
+Gross order value (all)      : Rs 6,890
+Paid revenue                 : Rs 5,660  (20 orders)
+Awaiting payment (Pending)   : Rs 880  (3 orders)
+Refunded                     : Rs 350  (1 orders)
+Average paid order value     : Rs 283
+Average units per order      : 1.29
+Payment success rate         : 83.3%
+Cancellation rate            : 4.2%
+
+Payment status vs order status (number of orders):
+OrderStatus    Accepted  Cancelled  Collected  Placed  Ready
+PaymentStatus                                               
+Paid                  1          0         14       0      5
+Pending               1          0          0       2      0
+Refunded              0          1          0       0      0
+
+========================================================================
+3. MENU PERFORMANCE
+========================================================================
+      ItemName       CafeName Category  UnitPrice  OrderRecords  UnitsOrdered  PaidRevenue
+Chicken Burger Main Cafeteria    Meals        350             5             5         1750
+ Zinger Burger Main Cafeteria    Meals        420             2             3          840
+  French Fries Main Cafeteria   Snacks        180             3             4          720
+ Club Sandwich   Library Cafe    Meals        300             2             3          600
+       Biryani Main Cafeteria    Meals        280             2             2          560
+  Chicken Roll   C Block Cafe   Snacks        150             2             3          450
+           Tea   Library Cafe   Drinks         80             2             3          240
+        Coffee   Library Cafe   Drinks        160             2             2          160
+        Samosa   C Block Cafe   Snacks         50             2             3          150
+       Brownie Main Cafeteria Desserts        130             1             1          130
+  Water Bottle   C Block Cafe   Drinks         60             1             1           60
+   Fresh Juice   Library Cafe   Drinks        200             0             0            0
+
+By cafe:
+                Orders  UnitsOrdered  PaidRevenue RevenueShare
+CafeName                                                      
+Main Cafeteria      13            15         4000        70.7%
+Library Cafe         6             8         1000        17.7%
+C Block Cafe         5             7          660        11.7%
+
+By category:
+          Orders  UnitsOrdered  PaidRevenue RevenueShare
+Category                                                
+Meals         11            13         3750        66.3%
+Snacks         7            10         1320        23.3%
+Drinks         5             6          460         8.1%
+Desserts       1             1          130         2.3%
+
+========================================================================
+4. TIME PATTERNS
+========================================================================
+Orders by hour placed (OrderValue excludes cancelled orders):
+       Orders  OrderValue
+09:00       3         960
+11:00       3        1050
+13:00       3         850
+15:00       3         870
+17:00       3         290
+19:00       3        1420
+21:00       3         520
+23:00       3         580
+
+Pickup lead time (order time -> pickup slot), minutes:
+LeadMin
+30.0    8
+45.0    8
+60.0    8
+
+========================================================================
+5. CUSTOMERS
+========================================================================
+ UserID     FullName UserRole  Orders  Units  Spend
+      1     Ali Raza  Student       3      4   1210
+      6   Hira Malik  Student       2      3   1190
+      7   Bilal Shah  Student       2      3    880
+      2   Sara Ahmed  Student       3      4    790
+      4  Ayesha Noor  Student       3      3    730
+      8  Maham Iqbal  Student       2      2    450
+      9     Zain Ali  Student       2      4    400
+      3   Hamza Khan  Student       3      4    390
+      5  Usman Tariq  Student       1      1    280
+     10 Fatima Saeed  Student       2      2    220
+
+Users who never ordered: Nadia Staff, Omar Staff
+
+========================================================================
+6. KEY INSIGHTS
+========================================================================
+1. Most ordered item: Chicken Burger (5 order records).
+2. Top revenue item: Chicken Burger (Rs 1,750, 30.9% of paid revenue).
+3. Top cafe by paid revenue: Main Cafeteria (70.7%). Top category: Meals (66.3%).
+4. Items with no orders: Fresh Juice (Unavailable).
+5. 3 order(s) worth Rs 880 are still unpaid; 1 of them already Accepted by staff before payment was confirmed (a process gap to consider in the payment flow).
+6. 1 refunded/cancelled order(s) worth Rs 350.
+7. Order volume is evenly spread at 3 orders in every active hour; highest order value was placed at 19:00 (Rs 1,420).
+8. Pickup slots are 30 to 60 minutes after ordering (average 45 min).
+9. 9 of 10 students placed more than one order.
+10. Caveat: the dataset covers 1 day and 24 orders, so these figures illustrate the analysis rather than prove real demand trends.
